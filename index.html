@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flora Bicara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script> tailwind.config = { darkMode: 'class' } </script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-body">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-900/70 border-b border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-16">
+      <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight">🌿 Flora Bicara</h1>
+      <span class="ml-2 mt-0.5 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">34 Tanaman</span>
+      <button id="themeToggle" class="ml-auto p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-center">
+          Flora Nusantara <span class="text-emerald-600 dark:text-emerald-400">bercerita</span> 🌱
+        </h2>
+        <p class="mt-4 text-center text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          Flora Bicara adalah ensiklopedia mini edukasi yang memuat informasi lengkap tentang 34 jenis tanaman: deskripsi, gambar, habitat, manfaat, hingga referensi.
+        </p>
+        <!-- Search -->
+        <div class="mt-6 flex justify-center">
+          <input id="search" type="text" placeholder="🔍 Cari tanaman..."
+            class="w-full max-w-md px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Cards -->
+    <section class="pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      © 2025 Flora Bicara. Semua Hak Dilindungi. 🌿
+    </div>
+  </footer>
+
+  <template id="card-tpl">
+    <article class="group relative rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow overflow-hidden">
+      <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <img class="h-full w-full object-cover" alt="Foto tanaman" />
+      </div>
+      <div class="p-4">
+        <h3 class="font-semibold leading-tight line-clamp-1 name"></h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 italic sci"></p>
+        <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 line-clamp-2 desc"></p>
+        <a class="mt-3 inline-block px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 detail-link">➡️ Detail</a>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const PLANTS = [
+      {
+        id: 'puspa',
+        name: 'Puspa',
+        scientific: 'Schima wallichii',
+        desc: 'Pohon evergreen dengan bunga putih harum. Tahan api, cocok untuk konservasi.',
+        image: 'images/puspa.png',
+        page: 'detailpuspa.html'
+      },
+      {
+        id: 'beringin',
+        name: 'Beringin',
+        scientific: 'Ficus benjamina',
+        desc: 'Pohon besar dengan akar udara khas, sering jadi simbol kerindangan.',
+        image: 'images/beringin.png',
+        page: 'detailberingin.html'
+      }
+    ];
+
+    // Tambahkan dummy biar jadi 34
+    for (let i=3; i<=34; i++) {
+      PLANTS.push({
+        id:`tanaman${i}`,
+        name:`Tanaman ${i}`,
+        scientific:`Nama Ilmiah ${i}`,
+        desc:`Deskripsi singkat Tanaman ${i}. 🌱`,
+        image:`https://via.placeholder.com/600x400?text=Tanaman+${i}`,
+        page:`detailtanaman${i}.html`
+      });
+    }
+
+    const $ = (s,el=document)=>el.querySelector(s);
+    function renderGrid(filter=""){
+      const grid = $('#grid');
+      grid.innerHTML="";
+      for(const item of PLANTS){
+        if(filter && !item.name.toLowerCase().includes(filter.toLowerCase())) continue;
+        const node = document.importNode($('#card-tpl').content,true);
+        $('img',node).src=item.image;
+        $('.name',node).textContent=item.name;
+        $('.sci',node).textContent=item.scientific;
+        $('.desc',node).textContent=item.desc;
+        $('.detail-link',node).href=item.page;
+        grid.appendChild(node);
+      }
+    }
+
+    // Search
+    $('#search').addEventListener('input', e => renderGrid(e.target.value));
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if(localStorage.theme === 'dark'){
+      document.documentElement.classList.add('dark');
+      themeToggle.textContent = '🌞';
+    }
+    themeToggle.addEventListener('click', ()=>{
+      if(document.documentElement.classList.contains('dark')){
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+        themeToggle.textContent = '🌙';
+      }else{
+        document.documentElement.classList.add('dark');
+        localStorage.theme = 'dark';
+        themeToggle.textContent = '🌞';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded',()=>renderGrid());
+  </script>
+</body>
+</html>

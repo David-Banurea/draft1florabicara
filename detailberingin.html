@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puspa | Flora Bicara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script> tailwind.config = { darkMode: 'class' } </script>
+</head>
+<body class="flex flex-col min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-body">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-slate-900/70 border-b border-slate-200/60 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-16">
+      <a href="index.html" class="px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">← Kembali</a>
+      <h1 class="ml-4 font-display text-xl font-bold">Detail Tanaman</h1>
+      <button id="themeToggle" class="ml-auto p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="border border-slate-300 dark:border-slate-700 rounded-xl overflow-hidden shadow-md">
+      <img src="images/beringin.png" class="w-full h-auto object-contain bg-white dark:bg-slate-800"/>
+    </div>
+    <h2 class="mt-6 font-display text-3xl font-bold">Beringin</h2>
+    <p class="italic text-slate-500 dark:text-slate-400">Ficus benjamina L.</p>
+
+    <div class="prose prose-slate dark:prose-invert max-w-none mt-6">
+  <h3 class="text-2xl font-bold mt-6">🌍 Ekologi & Habitat</h3>
+  <p>Beringin tumbuh secara alami di berbagai negara di Asia Selatan, Asia Tenggara, Asia Timur (China), dan Australia. Tumbuhan ini memerlukan kondisi yang lembab dan sinar matahari yang cukup atau tidak terlalu banyak naungan supaya dapat tumbuh dengan baik. Kendati toleran terhadap angin kencang, daun-daun beringin cukup sensitif terhadap cahaya. Jika tumbuhan ini dipindahkan, maka dia akan bereaksi dengan menggugurkan daun-daunnya dan menggantikannya dengan daun-daun baru yang sesuai dengan intensitas cahaya di tempat barunya.</p>
+
+  <h3 class="text-2xl font-bold mt-6">🌱 Morfologi</h3>
+  <p>Pohon, tingginya hingga 20 m, tajuk lebar, diameter luar 30-50 cm. Kulit kayu halus, abu-abu hingga putih keabu-abuan. Cabang utama menghasilkan akar udara yang dapat berkembang menjadi batang baru. Tangkai daun 1-2 cm. Daun tunggal, helai daun bulat telur hingga lonjong dengan ujung meruncing, permukaan licin dan berwarna hijau mengkilap. Buah ara duduk di ketiak daun, tunggal atau berpasangan, berwarna hijau saat muda, menjadi merah hingga ungu kehitaman saat matang. Bunga jantan, bunga empedu (gall flower), dan bunga betina berada di dalam satu buah ara. </p>
+
+  <div class="grid grid-cols-2 gap-4 mt-4">
+    <figure class="text-center">
+      <div class="aspect-[4/3] max-h-64 overflow-hidden rounded-lg border border-slate-300 dark:border-slate-700">
+        <img src="images/akarberingin.jpg" class="w-full h-full object-cover"/>
+      </div>
+      <figcaption class="text-sm mt-2">🌳 Akar Beringin</figcaption>
+    </figure>
+    <figure class="text-center">
+      <div class="aspect-[4/3] max-h-64 overflow-hidden rounded-lg border border-slate-300 dark:border-slate-700">
+        <img src="images/daunberingin.jpg" class="w-full h-full object-cover"/>
+      </div>
+      <figcaption class="text-sm mt-2">🍃 Daun Beringin</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="text-2xl font-bold mt-6">🧬 Klasifikasi</h3>
+  <ul>
+    <li><b>Regnum:</b> Plantae</li>
+    <li><b>Phylum:</b> Tracheophyta</li>
+    <li><b>Classis:</b> Magnoliopsida</li>
+    <li><b>Ordo:</b> Rosales</li>
+    <li><b>Familia:</b> Moraceae</li>
+    <li><b>Genus:</b> Ficus </li>
+    <li><b>Species:</b> Ficus benjamina L.</li>
+  </ul>
+
+  <h3 class="text-2xl font-bold mt-6">🪴 Budidaya</h3>
+  <p>Perbanyakan beringin biasanya terjadi secara alami dengan menggunakan bijinya. Tumbuhan ini biasanya memulai pertumbuhannya sebagai epifit (menumpang) pada cabang tumbuhan lain (tumbuhan inang). Selanjutnya, tumbuhan ini akan menghasilkan akar udara yang mencapai tanah dan menjadi akar sejati serta batang. Akar-akar ini berkembang dengan cepat dan menjadi penyedia makanan bagi beringin sehingga dapat tumbuh dengan cepat, bahkan lebih cepat dibandingkan inangnya. Akar-akar udara beringin kemudian menutupi batang pohon inang dan membatasi pertumbuhan membesarnya. Pada akhirnya, pohon inang akan mati “tercekik” sehingga beringin dapat tumbuh leluasa tanpa ada pesaing. 
+Penyerbukan beringin, sebagaimana marga Ficus yang lainnya, biasanya dibantu oleh sejenis tawon yang seringkali disebut fig wasp dari suku Agaonidae. Tawon ini masuk lewat lubang yang disebut ostiolus pada buah ara menuju ke syconium, struktur di dalam buah ara yang terdiri atas bunga jantan, bunga betina bertangkai putik pendek (bunga empedu), dan bunga betina bertangkai putik panjang (bunga betina). Di dalam syconium, tawon tersebut akan meletakkan telurnya pada bunga empedu sambil menyerbukkan bunga-bunga betina. Bakal buah bunga empedu membentuk struktur untuk melindungi telur-telur yang diletakkan di sana dan larvanya. Ketika buah ara masak, tawon jantan akan keluar terlebih dulu untuk membuahi tawon betina; tawon betina akan keluar dari bunga empedu pada saat bunga jantan masak. Tawon jantan akan membuat terowongan untuk tawon betina yang kemudian keluar dari syconium dan terbang ke buah ara lainnya untuk menyerbukkan bunga-bunganya.
+</p>
+
+  <h3 class="text-2xl font-bold mt-6">🍃 Manfaat</h3>
+  <p>Secara ekologis, beringin berfungsi sebagai penahan longsor, penyimpan air tanah, serta menyediakan pakan bagi satwa liar melalui buahnya. Di perkotaan, beringin dimanfaatkan sebagai tanaman penghijauan karena tajuknya dapat menyerap polutan udara (khususnya timbal), dan menjadi peneduh. Ekstrak etanol buah beringin dengan IC50 40,36 μg/mL menunjukkan aktivitas antioksidan yang kuat.</p>
+
+  <h3 class="text-2xl font-bold mt-6">🛡️ Status Konservasi</h3>
+  <p>Beringin termasuk dalam kategori Least Concern (LC), artinya tumbuhan ini berisiko rendah terhadap kepunahan. </p>
+
+  <h3 class="text-2xl font-bold mt-6">📚 Referensi</h3>
+  <ol>
+    <li>1.	Botanic Gardens Conservation International (BGCI) & IUCN SSC Global Tree Specialist Group. 2019. Ficus benjamina. The IUCN Red List of Threatened Species 2019: e.T145362709A145370980. </li>
+    <li>2.	Fern, K. 2025. Useful Tropical Plants Database: Ficus benjamina.</li>
+    <li>3.	Maundu P.M. & Tengnas T. 2005. Useful trees and shrubs for Kenya. World Agroforestry Centre.</li>
+    <li>4.	Wu, Z. Y., P. H. Raven & D. Y. Hong, eds. 2003. Flora of China. Vol. 5 (Ulmaceae through Basellaceae). Beijing: Science Press. </li>
+</ol>
+</div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      © 2025 Flora Bicara. Semua Hak Dilindungi. 🌿
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    if(localStorage.theme === 'dark'){
+      document.documentElement.classList.add('dark');
+      themeToggle.textContent = '🌞';
+    }
+    themeToggle.addEventListener('click', ()=>{
+      if(document.documentElement.classList.contains('dark')){
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+        themeToggle.textContent = '🌙';
+      }else{
+        document.documentElement.classList.add('dark');
+        localStorage.theme = 'dark';
+        themeToggle.textContent = '🌞';
+      }
+    });
+  </script>
+</body>
+</html>
